@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Charte MILA — extraite de l'affiche */
+  --mila-orange:     #E8520A;
+  --mila-orange-dk:  #C4400A;
+  --mila-black:      #0D0D0D;
+  --mila-cream:      #F5F0E8;
+  --mila-cream-dk:   #EDE7DA;
+  --mila-green:      #1B6B3A;
+  --mila-green-lt:   #2A8C50;
+  --mila-gold:       #C8940A;
+  --mila-gray:       #5C5C5C;
+  --mila-gray-lt:    #A8A8A8;
+  --mila-white:      #FFFFFF;
+
+  /* Typographie */
+  --font-display: 'Oswald', sans-serif;
+  --font-body:    'Lora', Georgia, serif;
+
+  /* Espacements repères */
+  --section-py: 5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Reset de base */
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mila-cream);
+  color: var(--mila-black);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
 }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--mila-black);
+}
+
+/* Utilitaires charte */
+.text-mila-orange { color: var(--mila-orange); }
+.text-mila-green  { color: var(--mila-green); }
+.text-mila-cream  { color: var(--mila-cream); }
+.bg-mila-orange   { background-color: var(--mila-orange); }
+.bg-mila-black    { background-color: var(--mila-black); }
+.bg-mila-cream    { background-color: var(--mila-cream); }
+.bg-mila-green    { background-color: var(--mila-green); }
+.font-display     { font-family: var(--font-display); }
+.font-body        { font-family: var(--font-body); }
+
+/* Bande décorative MILA (orange + noir alternés) */
+.mila-stripe {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--mila-orange) 0px,
+    var(--mila-orange) 4px,
+    var(--mila-black) 4px,
+    var(--mila-black) 8px
+  );
+}
+
+/* Badge honneur */
+.badge-honneur {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.badge-orange { background: var(--mila-orange); color: white; }
+.badge-green  { background: var(--mila-green);  color: white; }
+.badge-black  { background: var(--mila-black);  color: white; }
+
+/* Sections */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mila-orange);
+}
+
+/* Barre décorative sous titre */
+.title-bar::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--mila-orange);
+  margin-top: 0.75rem;
+}
+
+/* Boutons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--mila-orange);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--mila-orange-dk); transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  background: transparent;
+  color: var(--mila-orange);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--mila-orange);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-outline:hover { background: var(--mila-orange); color: white; }
