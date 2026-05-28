@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="100%" height="100%">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8520a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8940a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="280" rx="10" fill="url(#g1)" />
+  <rect x="0" width="10" height="280" fill="rgba(0,0,0,0.2)" />
+  
+  <!-- Abstract lines representing coups de la vie (lightning/shocks) -->
+  <path d="M 50,20 L 150,20 M 60,60 L 140,60 M 30,140 L 170,140 M 30,145 L 170,145" stroke="#0d0d0d" stroke-width="3" opacity="0.4" />
+  <path d="M 100,50 L 120,110 L 80,130 L 110,190" fill="none" stroke="#f5f0e8" stroke-width="4" />
+  
+  <text x="105" y="220" text-anchor="middle" font-family="'Oswald', sans-serif" font-size="14" font-weight="700" fill="#0d0d0d">LES COUPS</text>
+  <text x="105" y="240" text-anchor="middle" font-family="'Oswald', sans-serif" font-size="14" font-weight="700" fill="#0d0d0d">DE LA VIE 10</text>
+  <text x="105" y="260" text-anchor="middle" font-family="'Lora', serif" font-size="10" font-style="italic" fill="#f5f0e8">Anzata Ouattara</text>
+</svg>
