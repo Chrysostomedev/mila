@@ -3,36 +3,62 @@ import Countdown from '../Countdown';
 
 export default function Hero() {
   return (
-    <section className="relative -mt-2 w-full">
-      <div className="absolute inset-0 -z-10 h-96 w-full overflow-hidden">
+    <section className="relative w-full min-h-screen overflow-hidden -mt-16">
+
+      {/* ── Image de fond pleine largeur / pleine hauteur ── */}
+      <div className="absolute inset-0 z-0">
         <Image
-          src="/images/flyer.png"
-          alt="Édition précédente"
+          src="/img/mila1.jpeg"
+          alt="MILA #9 — 23-25 Juillet 2026"
           fill
-          className="object-cover object-center blur-sm brightness-90"
           priority
+          className="object-cover object-center"
         />
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-24 sm:px-8">
-        <div className="max-w-2xl text-white">
-          <p className="rounded-full bg-[#e8520a]/90 px-3 py-1 text-sm font-semibold uppercase tracking-[0.18em]">MILA #9 — 23-25 juillet 2026</p>
-          <h1 className="mt-6 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">Meeting International du Livre et des Arts Associés</h1>
-          <p className="mt-4 max-w-lg text-orange-600 leading-7">Ressusciter le Futur, Visualiser le Passé — Bibliothèque Hortense Aka-Anghui, Abidjan.</p>
-          <div className="mt-6">
+      {/* ── Overlay très léger juste pour la lisibilité du texte en bas ── */}
+      <div className="absolute inset-0 z-0 bg-black/30" />
+
+      {/* ── Contenu : badge + countdown + CTAs, en bas de section ── */}
+      <div className="relative z-10 flex min-h-screen flex-col justify-end px-6 pb-16 sm:px-10 sm:pb-20">
+        <div className="mx-auto w-full max-w-7xl">
+
+          {/* Badge édition */}
+          <span
+            className="inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white"
+            style={{ background: '#e8520a' }}
+          >
+            MILA #9 — 23-25 Juillet 2026
+          </span>
+
+          {/* Countdown */}
+          <div className="mt-4">
             <Countdown target="2026-07-23T09:00:00" />
           </div>
-          <div className="mt-8 flex gap-4">
-            <a href="/front/programme" className="inline-flex items-center rounded-full bg-white px-5 py-3 font-semibold text-[#0d0d0d]">Voir le programme</a>
-            <a href="/front/inscription" className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 font-semibold text-white bg-orange-600">S'inscrire</a>
+
+          {/* CTAs */}
+          <div className="mt-6 flex flex-wrap gap-4">
+            <a
+              href="/front/programme"
+              className="inline-flex items-center gap-2 rounded-full bg-white/15 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm ring-1 ring-white/30 transition hover:bg-white/25"
+            >
+              Voir le programme
+            </a>
+            <a
+              href="/front/inscription"
+              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:brightness-110 active:scale-95"
+              style={{ background: '#e8520a' }}
+            >
+              S'inscrire
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </a>
           </div>
-        </div>
-        <div className="hidden w-80 shrink-0 sm:block">
-          <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/10 shadow-lg">
-            <Image src="/images/flyer-mila.png" alt="Livre" width={440} height={580} className="object-cover" />
-          </div>
+
         </div>
       </div>
+
     </section>
   );
 }

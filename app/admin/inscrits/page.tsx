@@ -4,11 +4,14 @@ import { useEffect, useState } from 'react';
 import { getStoredRegistrations, saveRegistrations, Registration } from '../../../lib/data/mockData';
 import DataTable from '../../../components/admin/data/DataTable';
 import { CheckCircle2, AlertTriangle, Trash2, PlusCircle, RefreshCw } from 'lucide-react';
+import ConfirmModal from '../../../components/admin/data/ConfirmModal';
 
 export default function AdminInscritsPage() {
   const [regs, setRegs] = useState<Registration[]>([]);
   const [filterTicket, setFilterTicket] = useState<string>('all');
   const [showAddForm, setShowAddForm] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [newName, setNewName] = useState('');
   const [newEmail, setNewEmail] = useState('');
   const [newTicket, setNewTicket] = useState<'standard' | 'pro' | 'vip'>('standard');
@@ -30,12 +33,18 @@ export default function AdminInscritsPage() {
     saveRegistrations(updated);
   }
 
-  function deleteRegistration(id: string) {
-    if (confirm('Voulez-vous vraiment supprimer cette inscription ?')) {
-      const updated = regs.filter((r) => r.id !== id);
+  function handleDeleteClick(id: string) {
+    setDeleteTarget(id);
+    setShowDeleteConfirm(true);
+  }
+
+  function handleDeleteConfirm() {
+    if (deleteTarget) {
+      const updated = regs.filter((r) => r.id !== deleteTarget);
       setRegs(updated);
       saveRegistrations(updated);
     }
+    setDeleteTarget(null);
   }
 
   function handleAdd(e: React.FormEvent) {
@@ -134,7 +143,7 @@ export default function AdminInscritsPage() {
           
           {/* Delete */}
           <button
-            onClick={() => deleteRegistration(row.id)}
+            onClick={() => handleDeleteClick(row.id)}
             title="Supprimer"
             className="p-2 bg-red-500/10 hover:bg-red-600 hover:text-white text-red-600 rounded-xl transition duration-150"
           >
@@ -234,6 +243,16 @@ export default function AdminInscritsPage() {
           </div>
         </form>
       )}
+
+      <ConfirmModal
+        isOpen={showDeleteConfirm}
+        onClose={() => { setShowDeleteConfirm(false); setDeleteTarget(null); }}
+        onConfirm={handleDeleteConfirm}
+        variant="danger"
+        title="Supprimer l'inscription"
+        message="Voulez-vous vraiment supprimer cette inscription ?"
+        confirmLabel="Supprimer"
+      />
 
       {/* Reusable Data Table */}
       <DataTable

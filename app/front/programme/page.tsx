@@ -1,11 +1,23 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { mockSessions, Session } from '../../../lib/data/mockData';
 import { Calendar, MapPin, Users, Sparkles } from 'lucide-react';
 
 export default function ProgrammePage() {
   const [activeDay, setActiveDay] = useState<1 | 2 | 3>(1);
+  const [sessions, setSessions] = useState<Session[]>([]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('mila_admin_sessions');
+      if (stored) {
+        setSessions(JSON.parse(stored));
+      } else {
+        setSessions(mockSessions);
+      }
+    }
+  }, []);
 
   const daysInfo = [
     { num: 1, label: 'Jour 1 — Jeudi 23 Juillet', theme: 'Hommage & Traditions' },
@@ -14,7 +26,7 @@ export default function ProgrammePage() {
   ];
 
   // Filter sessions by day
-  const dailySessions = mockSessions.filter((s) => s.day === activeDay);
+  const dailySessions = sessions.filter((s) => s.day === activeDay);
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 space-y-12">

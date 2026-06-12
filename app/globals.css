@@ -167,3 +167,34 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-float { animation: floaty 6s ease-in-out infinite; }
 @keyframes floaty { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
+
+/* Partners infinite scroll */
+.partners-scroll-track {
+  animation: partners-scroll 30s linear infinite;
+}
+.partners-scroll-track:hover {
+  animation-play-state: paused;
+}
+@keyframes partners-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Admin responsive improvements */
+@media (max-width: 768px) {
+  .admin-sidebar-overlay { display: block; }
+}

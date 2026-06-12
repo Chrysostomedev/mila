@@ -73,7 +73,7 @@ export const mockAuteurs: Auteur[] = [
     country: 'Côte d\'Ivoire',
     bio: 'Journaliste et écrivaine à succès, auteure à l\'honneur du MILA #9.',
     fullBio: 'Anzata Ouattara est une journaliste et écrivaine ivoirienne célèbre pour sa série de recueils de nouvelles intitulée "Les coups de la vie", relatant avec réalisme les aléas du quotidien en Afrique de l\'Ouest. Elle est l\'invitée d\'honneur de cette 9ème édition.',
-    avatar: '/images/avatar-anzata.svg',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&h=400&q=80',
     featuredBook: 'Les Coups de la vie (Tome 10)',
     genre: 'Nouvelles / Réalisme Social'
   },
@@ -84,7 +84,7 @@ export const mockAuteurs: Auteur[] = [
     country: 'Gabon',
     bio: 'Romancière franco-gabonaise, lauréate de nombreux prix internationaux.',
     fullBio: 'Bessora, née en Belgique d\'un père diplomate gabonais et d\'une mère helvéto-polonaise, est une figure incontournable de la littérature africaine contemporaine. Ses romans abordent l\'identité, l\'exil et l\'histoire coloniale avec ironie et mordant.',
-    avatar: '/images/avatar-bessora.svg',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&h=400&q=80',
     featuredBook: 'Vous, les ancêtres',
     genre: 'Roman Historique / Satire'
   },
@@ -95,7 +95,7 @@ export const mockAuteurs: Auteur[] = [
     country: 'Côte d\'Ivoire',
     bio: 'Photographe, scénariste et romancier, prix des libraires en France.',
     fullBio: 'Armand Patrick Gbaka-Brede, dit Gauz, est un écrivain ivoirien vivant en France. Son premier roman "Debout-Payé", publié en 2014, a connu un immense succès critique pour sa peinture acerbe du travail précaire vu par un vigile africain à Paris.',
-    avatar: '/images/avatar-gauz.svg',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&h=400&q=80',
     featuredBook: 'Debout-Payé',
     genre: 'Roman Contemporain / Critique Sociale'
   },
@@ -106,7 +106,7 @@ export const mockAuteurs: Auteur[] = [
     country: 'Gabon',
     bio: 'Écrivaine gabonaise explorant les destins des femmes et la transmission.',
     fullBio: 'Charline Effah est une écrivaine gabonaise résidant en France. Docteure en lettres modernes, son écriture poétique et engagée se concentre sur l\'émancipation féminine, la quête de liberté et les fractures générationnelles en Afrique centrale.',
-    avatar: '/images/avatar-charline.svg',
+    avatar: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=400&h=400&q=80',
     featuredBook: 'La lumière du jour',
     genre: 'Roman Poétique / Féminisme'
   },
@@ -117,7 +117,7 @@ export const mockAuteurs: Auteur[] = [
     country: 'Côte d\'Ivoire',
     bio: 'Auteure de la célèbre bande dessinée "Aya de Yopougon".',
     fullBio: 'Marguerite Abouet est une scénariste de bande dessinée ivoirienne connue mondialement pour sa série "Aya de Yopougon", illustrée par Clément Oubrerie. Elle y dépeint la vie quotidienne à Abidjan à la fin des années 1970 avec humour et tendresse.',
-    avatar: '/images/avatar-marguerite.svg',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&h=400&q=80',
     featuredBook: 'Aya de Yopougon (Tome 9)',
     genre: 'Bande Dessinée / Chronique Urbaine'
   }
@@ -130,7 +130,7 @@ export const mockBooks: Book[] = [
     author: 'Anzata Ouattara',
     category: 'Nouvelles',
     price: 5000,
-    cover: '/images/book-1.svg',
+    cover: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&h=800&q=80',
     summary: 'Le dernier recueil de la série mythique d\'Anzata Ouattara, dressant le portrait saisissant de destins croisés à Abidjan, entre espoir, trahison et résilience.'
   },
   {
@@ -139,7 +139,7 @@ export const mockBooks: Book[] = [
     author: 'Bessora',
     category: 'Roman Historique',
     price: 8500,
-    cover: '/images/book-2.svg',
+    cover: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&h=800&q=80',
     summary: 'Une épopée ironique et poignante qui questionne le passé colonial et la transmission de la mémoire à travers les générations de la côte équatoriale.'
   },
   {
@@ -148,7 +148,7 @@ export const mockBooks: Book[] = [
     author: 'Gauz',
     category: 'Roman',
     price: 6000,
-    cover: '/images/book-3.svg',
+    cover: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&h=800&q=80',
     summary: 'Un regard clinique, satirique et d\'une drôlerie féroce sur le consumérisme français et la condition d\'immigré à Paris, à travers les yeux d\'un vigile.'
   },
   {
@@ -157,7 +157,7 @@ export const mockBooks: Book[] = [
     author: 'Charline Effah',
     category: 'Roman',
     price: 7000,
-    cover: '/images/book-4.svg',
+    cover: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&h=800&q=80',
     summary: 'Le combat d\'une femme gabonaise qui cherche à reconstruire son avenir à cheval entre l\'Afrique et l\'Europe en refusant les dictats de la tradition.'
   }
 ];
@@ -234,7 +234,7 @@ export const mockBlogOrNews: BlogOrNews[] = [
     date: '20 Mai 2026',
     author: 'Comité MILA',
     category: 'Actualité',
-    image: '/images/art-1.svg'
+    image: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&h=500&q=80'
   },
   {
     id: 'art-2',
@@ -244,7 +244,7 @@ export const mockBlogOrNews: BlogOrNews[] = [
     date: '15 Mai 2026',
     author: 'Secrétariat Général',
     category: 'Actualité',
-    image: '/images/art-2.svg'
+    image: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=800&h=500&q=80'
   },
   {
     id: 'art-3',
@@ -254,7 +254,7 @@ export const mockBlogOrNews: BlogOrNews[] = [
     date: '08 Mai 2026',
     author: 'Yassin Diallo (Critique Littéraire)',
     category: 'Blog',
-    image: '/images/art-3.svg'
+    image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&h=500&q=80'
   }
 ];
 
@@ -314,10 +314,10 @@ export const mockPrixMila: PrixMila[] = [
 ];
 
 export const mockGalerie: GalerieItem[] = [
-  { id: 'gal-1', title: 'Dédicaces et ferveur populaire', year: 'MILA 2025', image: '/images/gal-1.svg' },
-  { id: 'gal-2', title: 'Table ronde littéraire animée', year: 'MILA 2025', image: '/images/gal-2.svg' },
-  { id: 'gal-3', title: 'Atelier de dessins pour enfants', year: 'MILA 2024', image: '/images/gal-3.svg' },
-  { id: 'gal-4', title: 'Cérémonie de remise du Grand Prix', year: 'MILA 2024', image: '/images/gal-4.svg' }
+  { id: 'gal-1', title: 'Séance de dédicaces & ferveur populaire dans les jardins', year: 'MILA 2025', image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80' },
+  { id: 'gal-2', title: 'Table ronde littéraire : "Écrire pour panser les maux du continent"', year: 'MILA 2025', image: 'https://images.unsplash.com/photo-1526244434292-1b157e5e58c3?auto=format&fit=crop&w=800&q=80' },
+  { id: 'gal-3', title: 'Atelier d\'écriture créative et de contes pour le jeune public', year: 'MILA 2024', image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80' },
+  { id: 'gal-4', title: 'Remise officielle du Grand Prix MILA du Livre d\'Or', year: 'MILA 2024', image: 'https://images.unsplash.com/photo-1513301358391-13741d476c53?auto=format&fit=crop&w=800&q=80' }
 ];
 
 // Local storage keys and mock registrations
@@ -361,4 +361,116 @@ export function saveRegistrations(regs: Registration[]) {
   } catch (e) {
     console.error('Failed to save registrations in localStorage', e);
   }
+}
+
+// ─── Participants par édition ───────────────────────────────────────────
+export const PARTICIPANTS_KEY = 'mila_participants_editions';
+
+export interface ParticipantsEdition {
+  id: string;
+  edition: string; // e.g. "MILA #9"
+  year: number;    // e.g. 2026
+  count: number;   // e.g. 3500
+}
+
+export const defaultParticipantsEditions: ParticipantsEdition[] = [
+  { id: 'pe-1', edition: 'MILA #7', year: 2024, count: 2800 },
+  { id: 'pe-2', edition: 'MILA #8', year: 2025, count: 3200 },
+];
+
+export function getParticipantsEditions(): ParticipantsEdition[] {
+  if (typeof window === 'undefined') return defaultParticipantsEditions;
+  try {
+    const stored = localStorage.getItem(PARTICIPANTS_KEY);
+    if (!stored) {
+      localStorage.setItem(PARTICIPANTS_KEY, JSON.stringify(defaultParticipantsEditions));
+      return defaultParticipantsEditions;
+    }
+    return JSON.parse(stored);
+  } catch { return defaultParticipantsEditions; }
+}
+
+export function saveParticipantsEditions(data: ParticipantsEdition[]) {
+  if (typeof window === 'undefined') return;
+  localStorage.setItem(PARTICIPANTS_KEY, JSON.stringify(data));
+}
+
+// ─── Mot du Commissaire ─────────────────────────────────────────────────
+export const MOT_COMMISSAIRE_KEY = 'mila_mot_commissaire';
+
+export interface MotCommissaire {
+  edition: string;
+  year: number;
+  authorName: string;
+  authorTitle: string;
+  message: string;
+  updatedAt: string;
+}
+
+export const defaultMotCommissaire: MotCommissaire = {
+  edition: 'MILA #9',
+  year: 2026,
+  authorName: 'Yao Kouadio',
+  authorTitle: 'Commissaire Général du MILA',
+  message: "Le Meeting International du Livre et des Arts Associés est bien plus qu'un salon : c'est un espace de convergence des imaginaires, un lieu où les mots deviennent ponts entre les cultures. Pour cette 9ème édition, nous célébrons les voix de la littérature africaine dans toute leur diversité. Bienvenue à tous.",
+  updatedAt: new Date().toISOString(),
+};
+
+export function getMotCommissaire(): MotCommissaire {
+  if (typeof window === 'undefined') return defaultMotCommissaire;
+  try {
+    const stored = localStorage.getItem(MOT_COMMISSAIRE_KEY);
+    if (!stored) {
+      localStorage.setItem(MOT_COMMISSAIRE_KEY, JSON.stringify(defaultMotCommissaire));
+      return defaultMotCommissaire;
+    }
+    return JSON.parse(stored);
+  } catch { return defaultMotCommissaire; }
+}
+
+export function saveMotCommissaire(data: MotCommissaire) {
+  if (typeof window === 'undefined') return;
+  localStorage.setItem(MOT_COMMISSAIRE_KEY, JSON.stringify(data));
+}
+
+// ─── Auteur à l'Honneur ─────────────────────────────────────────────────
+export const AUTEUR_HONNEUR_KEY = 'mila_auteur_honneur';
+
+export interface AuteurHonneur {
+  name: string;
+  slug: string;
+  title: string;
+  bio: string;
+  quote: string;
+  photo: string;
+  edition: string;
+  country: string;
+}
+
+export const defaultAuteurHonneur: AuteurHonneur = {
+  name: 'Anzata Ouattara',
+  slug: 'anzata-ouattara',
+  title: 'Écrivaine à l\'honneur',
+  bio: 'Journaliste et écrivaine ivoirienne célèbre pour sa série de recueils de nouvelles « Les Coups de la vie », Anzata Ouattara est une voix incontournable de la littérature ouest-africaine contemporaine. Ses récits réalistes peignent avec tendresse et acuité les destins croisés de femmes et d\'hommes face aux aléas du quotidien à Abidjan.',
+  quote: '#On va faire ça zoo!!!',
+  photo: '/img/mila1.jpeg',
+  edition: 'MILA #9',
+  country: 'Côte d\'Ivoire',
+};
+
+export function getAuteurHonneur(): AuteurHonneur {
+  if (typeof window === 'undefined') return defaultAuteurHonneur;
+  try {
+    const stored = localStorage.getItem(AUTEUR_HONNEUR_KEY);
+    if (!stored) {
+      localStorage.setItem(AUTEUR_HONNEUR_KEY, JSON.stringify(defaultAuteurHonneur));
+      return defaultAuteurHonneur;
+    }
+    return JSON.parse(stored);
+  } catch { return defaultAuteurHonneur; }
+}
+
+export function saveAuteurHonneur(data: AuteurHonneur) {
+  if (typeof window === 'undefined') return;
+  localStorage.setItem(AUTEUR_HONNEUR_KEY, JSON.stringify(data));
 }

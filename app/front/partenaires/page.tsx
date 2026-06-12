@@ -1,16 +1,31 @@
 "use client";
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { mockPartenaires } from '../../../lib/data/mockData';
+import { mockPartenaires, Partenaire } from '../../../lib/data/mockData';
 import { Sparkles, Mail, ShieldCheck, Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function PartenairesPage() {
+  const [partenaires, setPartenaires] = useState<Partenaire[]>([]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('mila_admin_partenaires');
+      if (stored) {
+        setPartenaires(JSON.parse(stored));
+      } else {
+        setPartenaires(mockPartenaires);
+      }
+    }
+  }, []);
+
   // Sort partners by tier
   const tiers = {
-    Platine: mockPartenaires.filter((p) => p.type === 'Platine'),
-    Or: mockPartenaires.filter((p) => p.type === 'Or'),
-    Argent: mockPartenaires.filter((p) => p.type === 'Argent'),
-    Média: mockPartenaires.filter((p) => p.type === 'Média'),
+    Platine: partenaires.filter((p) => p.type === 'Platine'),
+    Or: partenaires.filter((p) => p.type === 'Or'),
+    Argent: partenaires.filter((p) => p.type === 'Argent'),
+    Média: partenaires.filter((p) => p.type === 'Média'),
   };
 
   return (
@@ -39,12 +54,16 @@ export default function PartenairesPage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              {tiers.Platine.map((p) => (
-                <div 
+              {tiers.Platine.map((p, idx) => (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
                   key={p.id}
-                  className="bg-white border-2 border-black rounded-[2rem] p-8 shadow-[8px_8px_0px_0px_#0d0d0d] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-300 grid sm:grid-cols-[1fr_2fr] gap-6 items-center"
+                  className="bg-[#0d0d0d] text-white border-2 border-black rounded-[2rem] p-8 shadow-[8px_8px_0px_0px_#e8520a] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_#e8520a] transition-all duration-300 grid sm:grid-cols-[1fr_2fr] gap-6 items-center group"
                 >
-                  <div className="relative h-28 w-full bg-[#f5f0e8] border border-black/[.08] rounded-xl overflow-hidden p-4 flex items-center justify-center">
+                  <div className="relative h-28 w-full bg-white border border-white/10 rounded-xl overflow-hidden p-4 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
                     <Image
                       src={p.logo}
                       alt={p.name}
@@ -53,11 +72,11 @@ export default function PartenairesPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <span className="badge-honneur badge-orange text-[9px] uppercase">Platine</span>
-                    <h3 className="font-display font-bold uppercase tracking-wide text-md text-[#0d0d0d]">{p.name}</h3>
-                    <p className="text-xs text-[#5c5c5c] font-body leading-relaxed">{p.description}</p>
+                    <span className="badge-honneur badge-orange text-[9px] uppercase border border-[#e8520a]/30">Partenaire Platine</span>
+                    <h3 className="font-display font-black uppercase tracking-wide text-lg text-white">{p.name}</h3>
+                    <p className="text-xs text-[#f5f0e8]/70 font-body leading-relaxed">{p.description}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
@@ -74,12 +93,16 @@ export default function PartenairesPage() {
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {tiers.Or.map((p) => (
-                <div 
+              {tiers.Or.map((p, idx) => (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.1 }}
                   key={p.id}
-                  className="bg-white border-2 border-black rounded-[2rem] p-6 shadow-[6px_6px_0px_0px_#0d0d0d] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-300 flex flex-col justify-between space-y-4"
+                  className="bg-white border-2 border-black rounded-[2rem] p-6 shadow-[6px_6px_0px_0px_#c8940a] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#0d0d0d] transition-all duration-300 flex flex-col justify-between space-y-4 group"
                 >
-                  <div className="relative h-20 w-full bg-[#f5f0e8] border border-black/[.08] rounded-xl overflow-hidden p-2 flex items-center justify-center">
+                  <div className="relative h-24 w-full bg-[#f5f0e8] border border-black/[.08] rounded-xl overflow-hidden p-3 flex items-center justify-center group-hover:bg-white transition-colors duration-300">
                     <Image
                       src={p.logo}
                       alt={p.name}
@@ -87,12 +110,12 @@ export default function PartenairesPage() {
                       className="object-contain p-2"
                     />
                   </div>
-                  <div className="space-y-1.5">
-                    <span className="badge-honneur badge-green text-[9px] uppercase">Sponsor Or</span>
-                    <h3 className="font-display font-bold uppercase tracking-wide text-sm text-[#0d0d0d]">{p.name}</h3>
+                  <div className="space-y-2">
+                    <span className="badge-honneur badge-green text-[9px] uppercase border border-[#1b6b3a]/30">Sponsor Or</span>
+                    <h3 className="font-display font-black uppercase tracking-wide text-base text-[#0d0d0d]">{p.name}</h3>
                     <p className="text-xs text-[#5c5c5c] font-body leading-relaxed">{p.description}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
@@ -109,12 +132,16 @@ export default function PartenairesPage() {
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[...tiers.Média, ...tiers.Argent].map((p) => (
-                <div 
+              {[...tiers.Média, ...tiers.Argent].map((p, idx) => (
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                   key={p.id}
-                  className="bg-white border-2 border-black rounded-2xl p-5 shadow-[4px_4px_0px_0px_#0d0d0d] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-300 flex flex-col justify-between space-y-3"
+                  className="bg-white border-2 border-black rounded-[1.5rem] p-5 shadow-[4px_4px_0px_0px_#1b6b3a] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#0d0d0d] transition-all duration-300 flex flex-col justify-between space-y-4"
                 >
-                  <div className="relative h-16 w-full bg-[#f5f0e8] border border-black/[.08] rounded-lg overflow-hidden p-2 flex items-center justify-center">
+                  <div className="relative h-20 w-full bg-[#f5f0e8] border border-black/[.08] rounded-xl overflow-hidden p-3 flex items-center justify-center">
                     <Image
                       src={p.logo}
                       alt={p.name}
@@ -122,11 +149,11 @@ export default function PartenairesPage() {
                       className="object-contain p-1.5"
                     />
                   </div>
-                  <div className="space-y-1">
-                    <span className="badge-honneur badge-black text-[9px] uppercase">{p.type}</span>
-                    <h3 className="font-display font-bold uppercase text-xs text-[#0d0d0d]">{p.name}</h3>
+                  <div className="space-y-1.5 text-center">
+                    <span className="inline-block px-2 py-0.5 bg-black/5 text-[#0d0d0d] text-[9px] font-bold uppercase tracking-wider rounded-md border border-black/10">{p.type}</span>
+                    <h3 className="font-display font-black uppercase text-sm text-[#0d0d0d]">{p.name}</h3>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
@@ -134,23 +161,36 @@ export default function PartenairesPage() {
       </div>
 
       {/* CTA Box */}
-      <section className="bg-[#ede7da] border-4 border-black rounded-[2.5rem] p-8 sm:p-12 shadow-[10px_10px_0px_0px_#0d0d0d] text-center max-w-3xl mx-auto space-y-6">
-        <Mail className="w-10 h-10 text-[#e8520a] mx-auto" />
-        <h3 className="text-2xl sm:text-3xl font-black font-display uppercase tracking-wider text-[#0d0d0d]">
-          Devenir partenaire du MILA
-        </h3>
-        <p className="text-sm text-[#5c5c5c] font-body max-w-xl mx-auto leading-relaxed">
-          Associez votre image à l&apos;un des événements littéraires et artistiques majeurs de l&apos;Afrique de l&apos;Ouest. Bénéficiez d&apos;une visibilité exceptionnelle auprès d&apos;un public de passionnés.
-        </p>
-        <div>
-          <a
-            href="mailto:partenaires@mila.example"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-black text-white hover:bg-[#e8520a] text-xs font-bold uppercase tracking-wider font-display rounded-xl transition shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)]"
-          >
-            <span>Nous contacter par email</span>
-          </a>
+      <motion.section 
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="bg-[#0d0d0d] border-4 border-black rounded-[2.5rem] p-8 sm:p-12 shadow-[10px_10px_0px_0px_#e8520a] text-center max-w-4xl mx-auto space-y-8 relative overflow-hidden group"
+      >
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#e8520a_1px,transparent_1px)] [background-size:24px_24px] group-hover:scale-105 transition-transform duration-700" />
+        
+        <div className="relative z-10 space-y-6">
+          <div className="w-16 h-16 bg-[#e8520a] rounded-2xl flex items-center justify-center mx-auto transform rotate-3 group-hover:rotate-12 transition-transform duration-300 shadow-[4px_4px_0px_0px_#f5f0e8]">
+            <Mail className="w-8 h-8 text-white" />
+          </div>
+          <h3 className="text-3xl sm:text-4xl font-black font-display uppercase tracking-wider text-white">
+            Devenir partenaire du MILA
+          </h3>
+          <p className="text-base text-[#f5f0e8]/80 font-body max-w-xl mx-auto leading-relaxed">
+            Associez votre image à l'un des événements littéraires et artistiques majeurs de l'Afrique de l'Ouest. Bénéficiez d'une visibilité exceptionnelle auprès d'un public de passionnés.
+          </p>
+          <div>
+            <a
+              href="mailto:partenaires@mila.ci"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#e8520a] text-white hover:bg-white hover:text-[#0d0d0d] text-sm font-black uppercase tracking-wider font-display rounded-xl transition-all duration-300 shadow-[4px_4px_0px_0px_#f5f0e8] hover:translate-y-1 hover:shadow-none"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Nous contacter par email</span>
+            </a>
+          </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

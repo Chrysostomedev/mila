@@ -1,16 +1,23 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, useInView } from 'framer-motion';
 import { mockAuteurs } from '../../../lib/data/mockData';
-import { ArrowRight, Globe, Search, BookOpen } from 'lucide-react';
+import { ArrowRight, Globe, Search, BookOpen, Star, Quote } from 'lucide-react';
 
 export default function AuteursPage() {
   const [filter, setFilter] = useState<'Tous' | 'Côte d\'Ivoire' | 'Gabon'>('Tous');
   const [search, setSearch] = useState('');
+  const featuredRef = useRef<HTMLElement>(null);
+  const featuredInView = useInView(featuredRef, { once: true, amount: 0.2 });
 
-  const filteredAuteurs = mockAuteurs.filter((a) => {
+  // Anzata Ouattara is the featured author (auteur à l'honneur)
+  const featuredAuteur = mockAuteurs.find((a) => a.id === 'anzata')!;
+  const otherAuteurs = mockAuteurs.filter((a) => a.id !== 'anzata');
+
+  const filteredAuteurs = otherAuteurs.filter((a) => {
     const matchesCountry = filter === 'Tous' || a.country === filter;
     const matchesSearch = a.name.toLowerCase().includes(search.toLowerCase()) || 
                           a.genre.toLowerCase().includes(search.toLowerCase());
@@ -41,6 +48,123 @@ export default function AuteursPage() {
           <div className="text-5xl font-black font-display">{mockAuteurs.length} Auteurs</div>
         </div>
       </div>
+
+      {/* ═══════════════════ FEATURED AUTHOR — AUTEUR À L'HONNEUR ═══════════════════ */}
+      <motion.section
+        ref={featuredRef}
+        initial={{ opacity: 0, y: 30 }}
+        animate={featuredInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.7 }}
+        className="relative overflow-hidden rounded-[2.5rem] border-4 border-black shadow-[12px_12px_0px_0px_#E8520A]"
+      >
+        {/* Gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#E8520A]/10 via-[#F5F0E8] to-[#C8940A]/15" />
+        {/* Top accent bar */}
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#E8520A] via-[#C8940A] to-[#1B6B3A]" />
+
+        <div className="relative grid lg:grid-cols-[1fr_1.5fr] gap-0">
+          {/* Photo side */}
+          <div className="relative aspect-[3/4] lg:aspect-auto min-h-[400px]">
+            <Image
+              src={featuredAuteur.avatar}
+              alt={featuredAuteur.name}
+              fill
+              className="object-cover"
+            />
+            {/* Gradient overlays */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#F5F0E8]/30 hidden lg:block" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent lg:hidden" />
+            {/* Star badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={featuredInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.5, delay: 0.4, type: 'spring' }}
+              className="absolute top-6 left-6 flex items-center gap-2 rounded-full bg-[#E8520A] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-white border-2 border-black shadow-[3px_3px_0px_0px_#0d0d0d]"
+            >
+              <Star className="w-3.5 h-3.5 fill-white" />
+              Auteur à l&apos;honneur
+            </motion.div>
+          </div>
+
+          {/* Text side */}
+          <div className="relative p-8 sm:p-10 lg:p-14 flex flex-col justify-center space-y-8">
+            {/* Edition label */}
+            <motion.span
+              initial={{ opacity: 0, x: 20 }}
+              animate={featuredInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E8520A] font-bold"
+            >
+              MILA #9 — Édition 2026
+            </motion.span>
+
+            {/* Name */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={featuredInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="space-y-2"
+            >
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black font-display uppercase tracking-tight leading-none text-[#0d0d0d]">
+                {featuredAuteur.name}
+              </h2>
+              <div className="flex items-center gap-3">
+                <div className="h-1.5 w-16 bg-gradient-to-r from-[#E8520A] to-[#C8940A] rounded-full" />
+                <div className="flex items-center gap-1 text-xs font-mono text-[#5c5c5c]">
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{featuredAuteur.country}</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Quote */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={featuredInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="relative bg-[#E8520A]/[0.06] border-l-4 border-[#E8520A] rounded-r-2xl p-5"
+            >
+              <Quote className="absolute -top-2 -left-1 w-6 h-6 text-[#E8520A]/30 rotate-180" />
+              <p className="text-lg sm:text-xl font-display italic text-[#0d0d0d] leading-relaxed">
+                Journaliste et écrivaine à succès, auteure à l&apos;honneur du MILA #9.
+              </p>
+            </motion.div>
+
+            {/* Bio */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={featuredInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="text-sm text-[#5c5c5c] font-body leading-relaxed"
+            >
+              {featuredAuteur.fullBio}
+            </motion.p>
+
+            {/* Featured book & CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={featuredInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex flex-col sm:flex-row gap-4 items-start sm:items-center"
+            >
+              <div className="flex items-center gap-2 text-xs bg-white/80 px-4 py-3 rounded-xl border-2 border-black/10">
+                <BookOpen className="w-4 h-4 text-[#E8520A] shrink-0" />
+                <div>
+                  <span className="font-semibold block text-[#0d0d0d] font-display uppercase tracking-wider text-[10px]">Ouvrage Phare</span>
+                  <span className="font-body text-[#5c5c5c] italic">{featuredAuteur.featuredBook}</span>
+                </div>
+              </div>
+              <Link
+                href={`/front/auteurs/${featuredAuteur.slug}`}
+                className="inline-flex items-center gap-3 px-6 py-3 bg-[#0d0d0d] text-white font-display text-xs font-bold uppercase tracking-wider rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_#E8520A] hover:shadow-[6px_6px_0px_0px_#E8520A] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200"
+              >
+                Découvrir le portrait
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </motion.section>
 
       {/* Atypical Filter Deck & Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[#ede7da] p-6 border-2 border-black rounded-3xl">

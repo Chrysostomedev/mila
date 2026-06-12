@@ -1,17 +1,31 @@
 "use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { mockGalerie } from '../../../lib/data/mockData';
+import { useState, useEffect } from 'react';
+import { mockGalerie, GalerieItem } from '../../../lib/data/mockData';
 import { Filter, X, ZoomIn, Calendar } from 'lucide-react';
 
 export default function GaleriePage() {
-  const [filter, setFilter] = useState<'Tous' | 'MILA 2025' | 'MILA 2024'>('Tous');
-  const [selectedImage, setSelectedImage] = useState<typeof mockGalerie[number] | null>(null);
+  const [gallery, setGallery] = useState<GalerieItem[]>([]);
+  const [filter, setFilter] = useState<string>('Tous');
+  const [selectedImage, setSelectedImage] = useState<GalerieItem | null>(null);
 
-  const filteredItems = mockGalerie.filter((item) => {
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('mila_admin_galerie');
+      if (stored) {
+        setGallery(JSON.parse(stored));
+      } else {
+        setGallery(mockGalerie);
+      }
+    }
+  }, []);
+
+  const filteredItems = gallery.filter((item) => {
     return filter === 'Tous' || item.year === filter;
   });
+
+  // Dynamically extract unique years for the filter buttons
+  const dynamicYears = ['Tous', ...Array.from(new Set(gallery.map(item => item.year))).sort((a, b) => b.localeCompare(a))];
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 space-y-16">
@@ -27,8 +41,8 @@ export default function GaleriePage() {
       </div>
 
       {/* Year Filter Controls */}
-      <div className="flex justify-center gap-4 border-b border-black/[.08] pb-6">
-        {(['Tous', 'MILA 2025', 'MILA 2024'] as const).map((year) => (
+      <div className="flex justify-center gap-4 border-b border-black/[.08] pb-6 flex-wrap">
+        {dynamicYears.map((year) => (
           <button
             key={year}
             onClick={() => setFilter(year)}
@@ -58,11 +72,10 @@ export default function GaleriePage() {
             >
               {/* Photo Area */}
               <div className="relative h-60 w-full bg-[#ede7da] border-2 border-black rounded-lg overflow-hidden group">
-                <Image
+                <img
                   src={item.image}
                   alt={item.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 {/* Overlay Zoom */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
@@ -107,11 +120,10 @@ export default function GaleriePage() {
 
             {/* Photo */}
             <div className="relative h-[400px] w-full bg-[#ede7da] border-2 border-black rounded-xl overflow-hidden">
-              <Image
+              <img
                 src={selectedImage.image}
                 alt={selectedImage.title}
-                fill
-                className="object-contain p-4"
+                className="absolute inset-0 w-full h-full object-contain p-4"
               />
             </div>
 

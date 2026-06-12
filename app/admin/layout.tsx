@@ -9,6 +9,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const router = useRouter();
   const [authorized, setAuthorized] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const isLoginRoute = pathname === '/admin/login';
 
@@ -26,6 +27,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       setAuthorized(true);
     }
   }, [pathname, isLoginRoute, router]);
+
+  // Close sidebar on page change on mobile
+  useEffect(() => {
+    setIsSidebarOpen(false);
+  }, [pathname]);
 
   // Prevent layout flash before redirect
   if (!authorized) {
@@ -46,18 +52,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   // Main admin shell layout
   return (
-    <div className="min-h-screen bg-[#f5f0e8] text-[#0d0d0d] flex">
+    <div className="min-h-screen bg-[#f5f0e8] text-[#0d0d0d] flex relative overflow-x-hidden">
       {/* Sidebar Navigation */}
-      <Sidebar />
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+
+      {/* Backdrop for mobile when sidebar is open */}
+      {isSidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 z-40 md:hidden transition-opacity duration-300"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
 
       {/* Main Panel Content */}
-      <div className="flex-grow ml-64 flex flex-col min-h-screen">
-        <Navbar />
-        <main className="flex-grow p-8">
+      <div className="flex-grow md:ml-64 flex flex-col min-h-screen w-full transition-all duration-300">
+        <Navbar onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
+        <main className="flex-grow p-4 sm:p-8">
           {children}
         </main>
         {/* Foot decor */}
-        <footer className="py-4 px-8 border-t border-black/[.04] text-[10px] font-mono text-[#5c5c5c] bg-white flex justify-between">
+        <footer className="py-4 px-8 border-t border-black/[.04] text-[10px] font-mono text-[#5c5c5c] bg-white flex flex-col sm:flex-row justify-between gap-2">
           <span>ESPACE D'ORGANISATION MILA #9</span>
           <span>© MILA 2026 — TOUS DROITS RÉSERVÉS</span>
         </footer>
