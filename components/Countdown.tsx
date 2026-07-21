@@ -22,9 +22,9 @@ export default function Countdown({ target }: { target: string }) {
   const pad = (n: number) => String(n).padStart(2, '0');
   const items = [
     { v: t.d, l: 'JOURS' },
-    { v: t.h, l: 'HEURES' },
+    { v: t.h, l: 'HEURE S' },
     { v: t.m, l: 'MIN' },
-    { v: t.s, l: 'SEC' },
+    { v: t.s, l: 'SECONDES' },
   ];
 
   return (

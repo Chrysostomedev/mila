@@ -3,16 +3,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { X } from 'lucide-react';
 
 const menuItems = [
   { href: '/front/programme',    label: 'Programme'   },
-  { href: '/front/actualites',   label: 'Actualités'  },
+  // { href: '/front/actualites',   label: 'Actualités'  },
   { href: '/front/blog',         label: 'Blog'        },
-  { href: '/front/auteurs',      label: 'Auteurs'     },
+  { href: '/front/auteurs',      label: 'Invités'     },
   // { href: '/front/ecrivain',     label: 'Écrivains'   },
-  // { href: '/front/librairie',    label: 'Librairie'   },
-  // { href: '/front/services',     label: 'Services'    },
+  { href: '/front/librairie',    label: 'Livres'   },
   { href: '/front/galerie',      label: 'Galerie'     },
   { href: '/front/partenaires',  label: 'Partenaires' },
   { href: '/front/pays-invites', label: 'Pays invité' },
@@ -22,6 +23,7 @@ const menuItems = [
 
 export default function FrontHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   // Animations variants
   const menuVariants = {
@@ -79,18 +81,22 @@ export default function FrontHeader() {
 
           {/* Nav desktop: Wrap elegantly, using tight margins and styling */}
           <nav className="hidden xl:flex flex-wrap items-center gap-x-2 gap-y-1 justify-end max-w-[80%]">
-            {menuItems.map((m) => (
+            {menuItems.map((m) => {
+              const isActive = pathname.startsWith(m.href);
+              return (
               <Link
                 key={m.href}
                 href={m.href}
-                className="font-display text-[10px] font-bold tracking-[0.1em] uppercase
-                  whitespace-nowrap px-2.5 py-1 text-[#0D0D0D]/75
-                  hover:text-[#E8520A] hover:bg-[#E8520A]/5
-                  rounded-[2px] transition-all duration-200"
+                className={`font-display text-[10px] font-bold tracking-[0.1em] uppercase
+                  whitespace-nowrap px-2.5 py-1 rounded-[2px] transition-all duration-200
+                  ${isActive 
+                    ? 'text-[#E8520A] bg-[#E8520A]/10' 
+                    : 'text-[#0D0D0D]/75 hover:text-[#E8520A] hover:bg-[#E8520A]/5'}`}
               >
                 {m.label}
               </Link>
-            ))}
+              );
+            })}
           </nav>
 
           {/* Burger mobile - elegant micro-animation */}
@@ -106,19 +112,27 @@ export default function FrontHeader() {
         </div>
       </header>
 
-      {/* Full-Screen Premium Animated Overlay */}
       <AnimatePresence>
-        {open && (
-          <motion.div
-            variants={menuVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
-            className="fixed inset-0 z-50 bg-[#0D0D0D] text-white flex flex-col md:flex-row"
-          >
-            {/* Left Column (Information / Aesthetic Watermark) */}
-            <div className="hidden md:flex md:w-[40%] bg-[#E8520A]/5 border-r border-white/5 flex-col justify-between p-12 relative overflow-hidden">
-              {/* Background graphic */}
+  {open && (
+    <motion.div
+      variants={menuVariants}
+      initial="closed"
+      animate="open"
+      exit="closed"
+      className="fixed inset-0 z-50 bg-[#0D0D0D] text-white flex flex-col md:flex-row"
+    >
+      {/* AJOUTE CE BLOC ICI : Bouton close mobile */}
+      <button
+        aria-label="Fermer le menu"
+        onClick={() => setOpen(false)}
+        className="absolute top-5 right-5 z-[70] w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-[#E8520A] text-white transition-all duration-200 md:hidden"
+      >
+        <X size={20} strokeWidth={2.5} />
+      </button>
+
+      {/* Left Column (Information / Aesthetic Watermark) */}
+      <div className="hidden md:flex md:w-[40%] bg-[#E8520A]/5 border-r border-white/5 flex-col justify-between p-12 relative overflow-hidden">
+
               <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] select-none pointer-events-none">
                 <span className="font-display text-[16vw] font-black tracking-tighter">MILA</span>
               </div>
@@ -154,20 +168,24 @@ export default function FrontHeader() {
               </div>
 
               <nav className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 sm:gap-x-8 max-w-2xl my-auto z-10">
-                {menuItems.map((m, i) => (
+                {menuItems.map((m, i) => {
+                  const isActive = pathname.startsWith(m.href);
+                  return (
                   <motion.div key={m.href} variants={itemVariants}>
                     <Link
                       href={m.href}
                       onClick={() => setOpen(false)}
-                      className="group flex items-center gap-4 py-2 text-2xl md:text-3xl font-display font-black uppercase tracking-wider text-white hover:text-[#E8520A] transition-colors duration-300"
+                      className={`group flex items-center gap-4 py-2 text-2xl md:text-3xl font-display font-black uppercase tracking-wider transition-colors duration-300
+                        ${isActive ? 'text-[#E8520A]' : 'text-white hover:text-[#E8520A]'}`}
                     >
-                      <span className="text-[#E8520A] text-xs font-mono group-hover:translate-x-1 transition-transform">
+                      <span className={`${isActive ? 'text-white' : 'text-[#E8520A]'} text-xs font-mono group-hover:translate-x-1 transition-transform`}>
                         {String(i + 1).padStart(2, '0')}.
                       </span>
                       {m.label}
                     </Link>
                   </motion.div>
-                ))}
+                  );
+                })}
               </nav>
 
               {/* Bottom footer overlay info */}

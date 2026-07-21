@@ -5,8 +5,8 @@ export default function FloatingButtons() {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3" aria-label="Boutons flottants">
       {/* WhatsApp */}
       <a
-        href="https://wa.me/2250000000000"
-        target="_blank"
+        href="https://wa.me/2250703631055"
+        target="_blank" 
         rel="noopener noreferrer"
         aria-label="Contacter via WhatsApp"
         className="group w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 relative"

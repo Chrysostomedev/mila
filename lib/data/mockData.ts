@@ -453,7 +453,7 @@ export const defaultAuteurHonneur: AuteurHonneur = {
   title: 'Écrivaine à l\'honneur',
   bio: 'Journaliste et écrivaine ivoirienne célèbre pour sa série de recueils de nouvelles « Les Coups de la vie », Anzata Ouattara est une voix incontournable de la littérature ouest-africaine contemporaine. Ses récits réalistes peignent avec tendresse et acuité les destins croisés de femmes et d\'hommes face aux aléas du quotidien à Abidjan.',
   quote: '#On va faire ça zoo!!!',
-  photo: '/img/mila1.jpeg',
+  photo: '/img/mila2.jpeg',
   edition: 'MILA #9',
   country: 'Côte d\'Ivoire',
 };

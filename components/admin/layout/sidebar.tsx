@@ -21,12 +21,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     { href: '/admin/dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
     { href: '/admin/programme', label: 'Programme', icon: Calendar },
     // { href: '/admin/inscrits', label: 'Inscriptions', icon: Users },
+    { href: '/admin/invites',      label: 'Invités ', icon: Users },
     { href: '/admin/galerie',      label: 'Galerie', icon: BookMarked },
     { href: '/admin/partenaires',  label: 'Partenaires', icon: Users },
     { href: '/admin/livres', label: 'Livres Exposés', icon: BookOpen },
     { href: '/admin/pays-invites', label: 'Pays invité', icon: Flag },
     { href: '/admin/auteur-honneur', label: 'Auteur Honneur', icon: Star },
     { href: '/admin/roles', label: 'Rôles & Equipe', icon: ShieldCheck },
+    
   ];
 
   function handleLogout() {

@@ -2,10 +2,10 @@
 import Image from 'next/image';
 
 const books = [
-  { id: 1, title: 'Les Coups de la Vie', author: 'Auteur·ice 1', bg: 'bg-[#E8520A]' },
-  { id: 2, title: 'Vous, les Ancêtres',  author: 'Auteur·ice 2', bg: 'bg-[#1B6B3A]' },
-  { id: 3, title: 'Oiseau-Mère',         author: 'Auteur·ice 3', bg: 'bg-[#0D0D0D]' },
-  { id: 4, title: 'La Lumière du Jour',  author: 'Auteur·ice 4', bg: 'bg-[#C4400A]' },
+  { id: 1, title: 'Les Coups de la Vie', author: 'Anzatta Ouatarra', bg: 'bg-[#E8520A]' },
+  { id: 2, title: 'Vous, les Ancêtres',  author: 'Bessora', bg: 'bg-[#1B6B3A]' },
+  { id: 3, title: 'Oiseau-Mère',         author: 'Gauz', bg: 'bg-[#0D0D0D]' },
+  { id: 4, title: 'La Lumière du Jour',  author: 'Charline Effah', bg: 'bg-[#C4400A]' },
 ];
 
 export default function BooksShowcase() {

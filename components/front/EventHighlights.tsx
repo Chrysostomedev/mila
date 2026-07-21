@@ -116,12 +116,12 @@ export default function EventHighlights() {
           Découvrir le programme
           <ArrowRight className="w-4 h-4" />
         </Link>
-        <Link
+        {/* <Link
           href="/front/inscription"
           className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-widest px-6 py-3.5 rounded-sm bg-white text-[#0D0D0D] border-2 border-[#0D0D0D] hover:bg-[#0D0D0D] hover:text-white transition shadow-[3px_3px_0px_0px_#0D0D0D] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5"
         >
           S'inscrire gratuitement
-        </Link>
+        </Link> */} 
       </div>
 
       {/* Decorative bottom bar */}

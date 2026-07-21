@@ -9,9 +9,10 @@ import ConfirmModal from '../data/ConfirmModal';
 
 interface NavbarProps {
   onToggleSidebar?: () => void;
+  onLogout?: () => void;
 }
 
-export default function Navbar({ onToggleSidebar }: NavbarProps) {
+export default function Navbar({ onToggleSidebar, onLogout }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [time, setTime] = useState('');
@@ -80,8 +81,12 @@ export default function Navbar({ onToggleSidebar }: NavbarProps) {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('mila_admin_auth');
-    router.push('/admin/login');
+    if (onLogout) {
+      onLogout();
+    } else {
+      localStorage.removeItem('mila_admin_auth');
+      router.push('/admin/login');
+    }
   };
 
   return (
